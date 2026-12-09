@@ -29,7 +29,10 @@ Existing installations keep their own container name, config directory, database
 
 ## Support
 
-- Bugs and questions: [Clubarr issues](https://github.com/Clubarr/Clubarr/issues). Include the Clubarr version and the container log, with secrets removed.
+GitHub is Clubarr's only official support platform; there is no separate Unraid forum thread or Discord.
+
+- **Bugs and feature requests:** [Clubarr issues](https://github.com/Clubarr/Clubarr/issues/new/choose). Include the Clubarr version and the container log, with secrets removed.
+- **Questions and setup help:** [GitHub Discussions](https://github.com/Clubarr/Clubarr/discussions).
 - Security reports: see [SECURITY.md](https://github.com/Clubarr/Clubarr/blob/main/SECURITY.md).
 
 ## Maintainers
