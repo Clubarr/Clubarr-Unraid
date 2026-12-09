@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Maintainer>
+  <Profile>Clubarr: invitations, accounts and a member page for self-hosted Plex, Jellyfin, Emby and Silo communities. This repository carries the stable Clubarr template for Unraid Community Applications.</Profile>
+  <Icon>https://raw.githubusercontent.com/Clubarr/Clubarr-Unraid/main/clubarr-icon.png</Icon>
+  <WebPage>https://github.com/Clubarr/Clubarr</WebPage>
+  <Forum>https://github.com/Clubarr/Clubarr/issues</Forum>
+</Maintainer>

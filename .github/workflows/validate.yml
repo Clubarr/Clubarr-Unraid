@@ -1,0 +1,41 @@
+name: Validate template
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * *" # daily: catch drift from the product repository's template
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XML well-formed (xmllint)
+        run: |
+          sudo apt-get install -y -qq libxml2-utils >/dev/null
+          xmllint --noout clubarr.xml ca_profile.xml
+
+      - name: Template and CA profile rules
+        run: python3 scripts/validate.py . --self-test
+
+      # Clubarr/Clubarr's unraid/clubarr.xml is the source of truth. Compare with the newest
+      # stable release tag (vX.Y.Z), or main before the first stable release.
+      - name: Identical to the product repository's template
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ref="$(gh api 'repos/Clubarr/Clubarr/tags?per_page=100' --paginate -q '.[].name' \
+            | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)"
+          ref="${ref:-main}"
+          echo "Comparing with Clubarr/Clubarr@$ref"
+          gh api "repos/Clubarr/Clubarr/contents/unraid/clubarr.xml?ref=$ref" -H 'Accept: application/vnd.github.raw' > upstream.xml
+          if ! diff -u upstream.xml clubarr.xml; then
+            echo "::error::clubarr.xml differs from Clubarr/Clubarr@$ref:unraid/clubarr.xml. Change the template there first, then copy it here."
+            exit 1
+          fi
